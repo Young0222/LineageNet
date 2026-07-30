@@ -1,68 +1,35 @@
-# LineageNet Reproducibility Notebooks
+# LineageNet
 
-This repository provides Jupyter notebooks for reproducing the main LineageNet analyses in static and evolving lineage tracing settings.
+🧬 A notebook-based release for running LineageNet on static and evolving lineage tracing datasets.
 
-The material is organized for reviewer-friendly reproduction. The focus is on making the workflow easy to inspect, run, and verify.
+This folder contains the main Jupyter notebooks used to run the LineageNet workflow on the datasets used in our study. If you want to inspect the pipeline, train the model, and generate the main analysis outputs, this is the place to start.
 
-## Repository Contents
+## 📦 What Is Included
 
-- `LineageNet_LARRY_D2_D4.ipynb`  
-  Reproduces the static-setting analysis for the LARRY D2 to D4 dataset.
+This release focuses on three notebook entry points:
 
-- `LineageNet_LARRY_D4_D6.ipynb`  
-  Reproduces the static-setting analysis for the LARRY D4 to D6 dataset.
+- `LineageNet_LARRY_D2_D4.ipynb`
+  Static lineage analysis on the LARRY Day 2 to Day 4 setting.
 
-- `LineageNet_Darlin.ipynb`  
-  Reproduces the evolving-setting analysis on the DARLIN dataset.
+- `LineageNet_LARRY_D4_D6.ipynb`
+  Static lineage analysis on the LARRY Day 4 to Day 6 setting.
 
-## Purpose
+- `LineageNet_Darlin.ipynb`
+  Evolving lineage analysis on the DARLIN dataset.
 
-These notebooks demonstrate how LineageNet is applied in two settings:
+## 🗺️ Project Map
 
-- static lineage analysis across fixed time intervals
-- evolving lineage analysis with same-timepoint pair supervision
+LineageNet is used here in two settings:
 
-The notebooks are intended to be run directly in Jupyter Notebook or JupyterLab.
+- `Static setting`
+  The model analyzes fixed time-interval data and learns lineage-aware representations for downstream prediction and interpretation.
 
-## Environment
+- `Evolving setting`
+  The model works on same-timepoint supervision and predicts lineage relationships in a dynamic setting.
 
-Recommended setup:
+## 📁 Suggested Folder Layout
 
-- Python 3.10 or later
-- Jupyter Notebook or JupyterLab
-
-Typical dependencies include:
-
-- `numpy`
-- `pandas`
-- `scanpy`
-- `anndata`
-- `matplotlib`
-- `seaborn`
-- `scikit-learn`
-- `torch`
-
-Example environment setup:
-
-```bash
-conda create -n lineagenet_review python=3.10
-conda activate lineagenet_review
-pip install notebook jupyterlab numpy pandas scanpy anndata matplotlib seaborn scikit-learn torch
-```
-
-Please also install any additional packages required by individual notebook cells.
-
-## Data Access
-
-Because the input datasets are too large for direct storage in this GitHub repository, they are hosted in a shared Google Drive folder:
-
-`https://drive.google.com/file/d/1KhkJQ5LzcRK81h9PFgV2uEeXUmzLYa2p/view?usp=sharing`
-
-Please download the data from the Google Drive folder and place the files under `Github_codes/` using the layout shown below.
-
-## Data Layout
-
-A convenient local layout is:
+Please place the notebooks and data files under `Github_codes/` in a layout like this:
 
 ```text
 Github_codes/
@@ -79,94 +46,94 @@ Github_codes/
     └── data_pos_raw_manifold.h5ad
 ```
 
-## Notebook Input Paths
+## 💾 Data Files
+
+The input datasets are too large to store directly in this repository. They can be downloaded here:
+
+[Google Drive data link](https://drive.google.com/file/d/1KhkJQ5LzcRK81h9PFgV2uEeXUmzLYa2p/view?usp=sharing)
+
+After downloading, place the files into the folder structure shown above.
+
+## 📘 Notebook Inputs
 
 ### `LineageNet_LARRY_D2_D4.ipynb`
 
-This notebook reads:
+Reads:
 
 - `./Results_LarryD2_D4/data_pre_raw_manifold.h5ad`
 - `./Results_LarryD2_D4/data_pos_raw_manifold.h5ad`
 
 ### `LineageNet_LARRY_D4_D6.ipynb`
 
-This notebook reads:
+Reads:
 
 - `./Results_LarryD4_D6/data_pre_raw_manifold.h5ad`
 - `./Results_LarryD4_D6/data_pos_raw_manifold.h5ad`
 
 ### `LineageNet_Darlin.ipynb`
 
-This notebook reads:
+Reads:
 
 - `./Li_2023_Cell.h5ad`
 
-If your local paths differ, please update the corresponding path variables in the notebooks before running them.
+If your local file layout is different, update the corresponding path cells in the notebooks before running.
 
-## Recommended Execution Order
+## ⚙️ Environment
 
-Run the notebooks independently based on the analysis of interest:
+Recommended setup:
+
+- Python 3.10 or later
+- Jupyter Notebook or JupyterLab
+
+Typical Python packages:
+
+- `numpy`
+- `pandas`
+- `scanpy`
+- `anndata`
+- `matplotlib`
+- `seaborn`
+- `scikit-learn`
+- `torch`
+
+Example setup:
+
+```bash
+conda create -n lineagenet python=3.10
+conda activate lineagenet
+pip install notebook jupyterlab numpy pandas scanpy anndata matplotlib seaborn scikit-learn torch
+```
+
+Some notebook cells may require extra packages depending on your local environment.
+
+## 🚀 How To Run
+
+✨ Pick the notebook that matches the dataset you want to analyze.
+
+1. Open Jupyter Notebook or JupyterLab.
+2. Launch one of the notebooks.
+3. Run the cells from top to bottom.
+
+The notebooks can be used independently:
 
 1. `LineageNet_LARRY_D2_D4.ipynb`
 2. `LineageNet_LARRY_D4_D6.ipynb`
 3. `LineageNet_Darlin.ipynb`
 
-Within each notebook, run cells from top to bottom.
+## 📊 What You Can Expect
 
-## Expected Outputs
+Depending on the notebook, outputs may include:
 
-Depending on the notebook, the outputs may include:
-
-- processed pairwise lineage predictions
-- training or evaluation summaries
+- pairwise lineage prediction results
+- training and evaluation summaries
 - coupling or similarity matrices
-- figures for static or evolving analyses
-- intermediate tables used for downstream interpretation
+- figures for static and evolving analyses
+- intermediate tables for downstream interpretation
 
-These outputs can be compared against the results reported in the submission.
+## ⏱️ Notes On Runtime
 
-## Notes on the Two Settings
+Runtime depends on dataset size and hardware.
 
-### Static setting
-
-The two LARRY notebooks analyze fixed time-interval datasets and use LineageNet to derive lineage structure for downstream interpretation.
-
-### Evolving setting
-
-The DARLIN notebook analyzes the evolving setting, where supervision is defined on same-timepoint cell pairs and evaluation is carried out on the corresponding pair-level prediction task.
-
-## Runtime Considerations
-
-Runtime depends on dataset size, hardware, and whether GPU acceleration is available.
-
-In general:
-
-- CPU execution is possible for inspection and smaller-scale runs
-- GPU is recommended for faster model training
-- preprocessing and model-related cells may take longer than plotting or export cells
-
-## Reproducibility Notes
-
-For more consistent reproduction:
-
-- keep the random seed unchanged if a seed is provided
-- run notebook cells in order
-- avoid modifying preprocessing steps unless needed for path adaptation
-- use consistent software versions when possible
-
-## Troubleshooting
-
-Common issues include:
-
-- missing Python packages
-- invalid local data paths
-- version mismatch in `scanpy`, `anndata`, or `torch`
-- insufficient memory for large intermediate objects
-
-If a notebook fails because of a missing path, the simplest fix is usually to update the file locations in the corresponding data-loading cell.
-
-If the Google Drive link does not open correctly, please make sure the shared folder permission allows access to anyone with the link.
-
-## Scope
-
-This repository is designed for notebook-based reproduction of the analyses. It is not intended to be a packaged software release or a standalone command-line toolkit.
+- CPU can work for inspection and lighter runs
+- GPU is recommended for faster training
+- preprocessing and model-training cells usually take longer than plotting cells
