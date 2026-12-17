@@ -6,13 +6,10 @@ This folder contains the main Jupyter notebooks used to run the LineageNet workf
 
 ## 📦 What Is Included
 
-This release focuses on three notebook entry points:
+This release focuses on two notebook entry points:
 
-- `LineageNet_LARRY_D2_D4.ipynb`
-  Static lineage analysis on the LARRY Day 2 to Day 4 setting.
-
-- `LineageNet_LARRY_D4_D6.ipynb`
-  Static lineage analysis on the LARRY Day 4 to Day 6 setting.
+- `LineageNet_LARRY.ipynb`
+  Static lineage analysis on the LARRY dataset.
 
 - `LineageNet_Darlin.ipynb`
   Evolving lineage analysis on the DARLIN dataset.
@@ -34,14 +31,10 @@ Please place the notebooks and data files under `Github_codes/` in a layout like
 ```text
 Github_codes/
 ├── README.md
-├── LineageNet_LARRY_D2_D4.ipynb
-├── LineageNet_LARRY_D4_D6.ipynb
+├── LineageNet_LARRY.ipynb
 ├── LineageNet_Darlin.ipynb
 ├── Li_2023_Cell.h5ad
-├── Results_LarryD2_D4/
-│   ├── data_pre_raw_manifold.h5ad
-│   └── data_pos_raw_manifold.h5ad
-└── Results_LarryD4_D6/
+└── Results_Larry/
     ├── data_pre_raw_manifold.h5ad
     └── data_pos_raw_manifold.h5ad
 ```
@@ -56,19 +49,12 @@ After downloading, place the files into the folder structure shown above.
 
 ## 📘 Notebook Inputs
 
-### `LineageNet_LARRY_D2_D4.ipynb`
+### `LineageNet_LARRY.ipynb`
 
 Reads:
 
-- `./Results_LarryD2_D4/data_pre_raw_manifold.h5ad`
-- `./Results_LarryD2_D4/data_pos_raw_manifold.h5ad`
-
-### `LineageNet_LARRY_D4_D6.ipynb`
-
-Reads:
-
-- `./Results_LarryD4_D6/data_pre_raw_manifold.h5ad`
-- `./Results_LarryD4_D6/data_pos_raw_manifold.h5ad`
+- `./Results_Larry/data_pre_raw_manifold.h5ad`
+- `./Results_Larry/data_pos_raw_manifold.h5ad`
 
 ### `LineageNet_Darlin.ipynb`
 
@@ -116,9 +102,8 @@ Some notebook cells may require extra packages depending on your local environme
 
 The notebooks can be used independently:
 
-1. `LineageNet_LARRY_D2_D4.ipynb`
-2. `LineageNet_LARRY_D4_D6.ipynb`
-3. `LineageNet_Darlin.ipynb`
+1. `LineageNet_LARRY.ipynb`
+2. `LineageNet_Darlin.ipynb`
 
 ## 📊 What You Can Expect
 
